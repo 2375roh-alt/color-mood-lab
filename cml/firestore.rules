@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{room}/palettes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.who is string && request.resource.data.who.size() <= 40
+                    && request.resource.data.theme is string && request.resource.data.theme.size() <= 80
+                    && request.resource.data.revs is list && request.resource.data.revs.size() == 1;
+      allow update: if request.resource.data.revs.size() <= 20
+                    && request.resource.data.comments.size() <= 60;
+      allow delete: if false;
+    }
+  }
+}
